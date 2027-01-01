@@ -1,5 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+
+test('the neural studio status is announced to assistive technology',async()=>{
+ const {readFile} = await import('node:fs/promises');
+ const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
+ assert.match(html,/<span id="studio-status" role="status" aria-live="polite">Ready to learn<\/span>/);
+});
 import {Worker} from 'node:worker_threads';
 import {NeuralNetwork} from '../dist/model.js';
 import {makeExperiment,noisyExamples} from '../dist/neural-studio.js';
